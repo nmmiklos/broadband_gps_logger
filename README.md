@@ -1,17 +1,44 @@
-Broadband GPS logger, using NMEA format (MBIM compatible). Logs to a csv file, which you can upload to sites like gpsvisualizer.com
-Logger2 is only hungarian for now, logger is a previous semi-working attempt at gps based tracking, which is available in english and hungarian.
+# Broadband GPS Logger
 
-made and tested on:
+![Python 3](https://img.shields.io/badge/Python%203-3776AB?style=flat-square&logo=python&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=white) ![ModemManager](https://img.shields.io/badge/ModemManager-455A64?style=flat-square) ![NMEA / CSV](https://img.shields.io/badge/NMEA%20%2F%20CSV-147A55?style=flat-square)
 
-/org/freedesktop/ModemManager1/Modem/0 [Sierra Wireless Inc] HP un2430 Mobile Broadband Module
+**Personal GPS logging with a compatible mobile broadband modem.**
 
-Arch linux 6.17.9 HP EliteBook 2170p.
+A small Linux/Python experiment that reads GPS NMEA data from a compatible MBIM modem through ModemManager and saves location observations as CSV for offline review.
 
-Useage:
-enable nmea location service in mmcli
+## Tested hardware
 
-$ sudo mmcli -m 0 --location-enable-gps-nmea
+| Component | Test environment |
+| --- | --- |
+| Device | HP EliteBook 2170p |
+| Broadband modem | Sierra Wireless HP un2430 |
+| OS | Arch Linux |
+| Kernel | Linux 6.17.9 (original test environment) |
 
-run python3
+Other modem models and Linux distributions have not been verified by the original README.
 
-$ python3 [location]/logger_v2.py
+## Versions
+
+- `logger_v2.py` — newer Hungarian-language logger.
+- `logger` — earlier experimental attempt, with English and Hungarian variants.
+
+## Getting started
+
+The project expects a GPS-capable modem recognized by ModemManager and a Python 3 environment.
+
+For your own device, enable its NMEA location service and run the logger as described below. The modem index may differ from the original test machine.
+
+```bash
+sudo mmcli -m 0 --location-enable-gps-nmea
+python3 logger_v2.py
+```
+
+Use the command from the directory containing the script. Hardware support and permissions may vary.
+
+## Data and privacy
+
+CSV output can include precise location information. Use this project only with your own devices or informed consent, keep location logs private, and review or anonymize them before sharing or uploading them to a visualization service.
+
+## Project status
+
+Experimental personal hardware project; reliability and hardware compatibility are not guaranteed.
